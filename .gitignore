@@ -1,0 +1,16 @@
+*
+!*/
+!/.gitignore
+!/.github/ISSUE_TEMPLATE/*.yml
+!/README.md
+!/README.zh-CN.md
+!/RIGHTS.md
+!/index.html
+!/services/index.html
+!/style.css
+!/app.js
+!/cli.cjs
+!/examples/catalog.csv
+!/tests/*.test.cjs
+!/docs/preview.png
+!/.nojekyll

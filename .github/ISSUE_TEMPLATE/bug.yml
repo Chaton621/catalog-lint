@@ -1,0 +1,25 @@
+name: "Bug report / 报告问题"
+description: "Share a minimal reproduction using fictional rows. 提交虚构示例。"
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Public thread. Do not post private data, contact details or security-sensitive information. 公开讨论，请勿提供真实资料、联系方式或敏感安全细节。"
+  - type: input
+    id: env
+    attributes:
+      label: "Browser or Node version / 浏览器或 Node 版本"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: "Steps using fictional data / 虚构数据复现步骤"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Actual and expected results / 实际与预期结果"
+    validations:
+      required: true

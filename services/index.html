@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';form-action 'none';base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Catalog Lint · 使用指南 / Field guide</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f7f6;color:#172f32;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;margin:0}
+main{max-width:880px;padding:32px 20px 58px;margin:auto}header,footer{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+a{color:#075f51;font-weight:650;text-underline-offset:4px}h1{font-size:clamp(25px,5vw,38px);line-height:1.24;margin:38px 0 12px;letter-spacing:-.03em}
+h2{font-size:19px;margin:0 0 10px}p{margin:8px 0}p[lang=en]{color:#4b6664;font-size:15px}
+article{margin:16px 0;background:#fff;border:1px solid #d7e2de;border-radius:15px;padding:20px 24px}
+code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf6f1;color:#174d44;padding:13px;border-radius:7px;font-size:14px}
+.cta{display:inline-block;padding:10px 16px;border-radius:9px;background:#064f48;color:white;text-decoration:none}
+footer{font-size:13px;margin-top:18px}
+</style></head>
+<body><main>
+<header><a href="../index.html">← Catalog Lint</a><a href="../examples/catalog.csv" download>示例文件 · Sample CSV ↓</a></header>
+<h1>商品上架前，先核对这六列</h1>
+<p lang="en">Check six fields before publishing your catalog.</p>
+<article><h2>01　准备数据 · Prepare the file</h2>
+<p>复制连续六列，或使用 UTF-8 CSV / TSV。每批最多 2,000 条、2 MiB。用文本保存 SKU，保留前导零。先用上方虚构样例验证列序。</p>
+<code>SKU,中文名,英文名,中文规格,英文规格,单价
+DEMO-01,苏打水,Soda,500 毫升,0.5 L,3.90</code>
+<p lang="en">Use the columns SKU, Chinese name, English name, Chinese spec, English spec and Unit price. Keep IDs as text. Import a single currency at a time.</p></article>
+<article><h2>02　复核与导出 · Review and export</h2>
+<p>优先检查重复货号，再看两种语言中的规格是否一致。500 毫升与 0.5 L 可以相等，500 毫升与 500 克需要复核。价格差异可能来自商品品类或整箱包装。异常标记只说明值得复查。按客户保存规则时请用代号。</p>
+<p lang="en">Review duplicate IDs first, then quantities and prices. A flag is a prompt to check, not proof of a mistake. Use an alias when naming a preset.</p>
+<p>批量处理可选用 Node.js 18+，下列命令在项目目录中执行。</p>
+<code>node cli.cjs --out reports --only-issues examples/catalog.csv</code>
+</article>
+<article><h2>03　补充规则 · Request a check</h2>
+<p>若你的表格需要不同列名、组合包装或额外导出格式，说明预计行数、给一行虚构数据，再写出希望得到的结果。</p>
+<p lang="en">For a new column mapping or rule, describe the approximate batch size, one fictional row and the expected result.</p>
+<p><strong>GitHub Issue 公开可见。</strong>请勿提交真实文件、价格表、联系方式或客户信息。此页面不会上传表格，点击下方链接会打开 GitHub。</p>
+<p lang="en">Issues are public. No real files, customer data, contacts or credentials. This link opens GitHub without attaching your data.</p>
+<a class="cta" href="https://github.com/Chaton621/catalog-lint/issues/new?template=custom-rule.yml">提交虚构样例 · Request a rule ↗</a></article>
+<footer><span>© 2026 Chaton621</span><a href="https://github.com/Chaton621/catalog-lint/blob/main/RIGHTS.md">权利说明 · Rights</a></footer>
+</main></body></html>

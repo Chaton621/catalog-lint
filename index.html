@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Check Chinese and English catalog data locally for duplicate SKUs, inconsistent specifications and unusual prices. 免费离线核对中英文商品目录。">
+  <title>Catalog Lint · Bilingual catalog checker</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap split">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#064f48"/>
+          <path d="M9 10H26M9 17H17M9 24H13" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M19 23L22 26L28 18" stroke="#c4f16f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Catalog Lint
+      </div>
+      <nav>
+        <a href="services/index.html" data-i="services"></a>
+        <a id="repo" href="https://github.com/Chaton621/catalog-lint" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <button id="language" class="secondary" type="button">中文</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro split">
+      <div>
+        <h1 data-i="title"></h1>
+        <p data-i="subtitle"></p>
+      </div>
+      <span class="local">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></g></svg>
+        <span data-i="local"></span>
+      </span>
+    </div>
+    <noscript>请开启 JavaScript 以运行本地核对工具。Enable JavaScript to check your data locally.</noscript>
+    <div class="workspace">
+      <section id="import" class="card">
+        <div class="split">
+          <h2><label for="source" data-i="catalog"></label><span id="sample-tag" class="tag" data-i="fiction"></span></h2>
+          <div class="group">
+            <button id="demo" data-i="example"></button>
+            <button id="clear" data-i="clear"></button>
+          </div>
+        </div>
+        <div id="drop">
+          <div class="split upload">
+            <button id="pick" class="secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+              <span data-i="pick"></span>
+            </button>
+            <input type="file" accept=".csv,.tsv" id="file" hidden>
+            <span data-i="drop"></span>
+          </div>
+          <textarea id="source" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off" aria-describedby="columns"></textarea>
+        </div>
+        <p id="columns"></p>
+        <div class="split actions">
+          <button id="template" data-i="template"></button>
+          <button class="primary" id="run"><span data-i="run"></span><span aria-hidden="true">→</span></button>
+        </div>
+        <p id="error" role="alert"></p>
+      </section>
+      <section class="card rules">
+        <div class="split">
+          <h2><label for="presets" data-i="rules"></label></h2>
+          <button id="save-preset" data-i="saveAs"></button>
+        </div>
+        <div class="preset">
+          <select id="presets"></select>
+          <button class="secondary" id="remove-preset" data-i="remove"></button>
+        </div>
+        <div id="options">
+          <label><input type="checkbox" id="ignoreCase"><span data-i="ignoreCase"></span></label>
+          <label><input type="checkbox" id="requireNames"><span data-i="requireNames"></span></label>
+          <label><input type="checkbox" id="compareSpecs"><span data-i="compareSpecs"></span></label>
+          <label class="split"><span data-i="factor"></span>
+            <select id="factor">
+              <option value="0" data-i="off"></option>
+              <option value="2">2×</option><option value="3">3×</option><option value="5">5×</option><option value="10">10×</option>
+            </select>
+          </label>
+        </div>
+        <p id="rule-hint"></p>
+        <p id="preset-state" role="status"></p>
+      </section>
+    </div>
+    <section class="card review">
+      <div class="split">
+        <h2 data-i="report"></h2>
+        <div class="group">
+          <input type="search" id="search" autocomplete="off" spellcheck="false">
+          <button class="secondary" id="export" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+            <span data-i="export"></span>
+          </button>
+        </div>
+      </div>
+      <div id="filters" role="group"></div>
+      <div class="split status">
+        <span id="status" role="status"></span>
+        <span data-i="scope"></span>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">#</th><th scope="col">SKU</th><th scope="col" data-i="name"></th><th scope="col" data-i="specCN"></th><th scope="col" data-i="specEN"></th><th scope="col" data-i="unitPrice"></th><th scope="col" data-i="flags"></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty"></p>
+      </div>
+    </section>
+    <details class="guide">
+      <summary data-i="guide"></summary>
+      <p data-i="guideInput"></p>
+      <p data-i="guideSpecs"></p>
+      <p data-i="guidePrice"></p>
+      <p data-i="guideSafety"></p>
+    </details>
+    <footer class="split">
+      <span data-i="privacy"></span>
+      <a href="services/index.html" data-i="services"></a>
+    </footer>
+  </main>
+  <dialog id="dialog">
+    <h2 data-i="saveAs"></h2>
+    <p data-i="aliasHint"></p>
+    <label for="alias" data-i="alias"></label>
+    <input id="alias" type="text" maxlength="32" autocomplete="off" spellcheck="false">
+    <p id="alias-error" role="alert"></p>
+    <div class="group">
+      <button id="cancel" data-i="cancel"></button>
+      <button class="primary" id="confirm" data-i="confirm"></button>
+    </div>
+  </dialog>
+</body>
+</html>

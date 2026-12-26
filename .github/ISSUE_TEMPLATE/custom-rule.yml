@@ -1,0 +1,53 @@
+name: "New catalog rule / 适配需求"
+description: "Describe a missing check or column mapping using made-up data. 请只写虚构示例。"
+title: "[Rule] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public thread / 公开讨论**
+        Never attach a real catalog, contract, customer details, email, phone number or credentials. The discussion covers feasibility only. No order is placed and no payment is requested.
+        只讨论技术可行性。请勿上传真实目录、合同、客户信息、联系方式、账号或密钥。提交需求不会产生订单或费用。
+  - type: dropdown
+    id: need
+    attributes:
+      label: "What do you need? / 需要哪类支持？"
+      options:
+        - "Column mapping / 列名映射"
+        - "Units and pack sizes / 单位及组合包装"
+        - "Duplicate or pricing checks / 重复与价格核对"
+        - "Batch export / 批量导出"
+        - "Other / 其他"
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: "Fictional input and expected result / 虚构输入与预期输出"
+      placeholder: "Example – 6 × 330 ml vs 1.98 L should match. 例如 6 × 330 毫升与 1.98 升应视作一致。"
+    validations:
+      required: true
+  - type: dropdown
+    id: volume
+    attributes:
+      label: "Typical number of products / 每批商品数量"
+      options:
+        - "1–50"
+        - "51–500"
+        - "501–2000"
+        - "2001+"
+  - type: dropdown
+    id: assistance
+    attributes:
+      label: "Preferred support / 希望获得的支持"
+      options:
+        - "General feature idea / 通用功能建议"
+        - "Guidance on setup / 配置指导"
+        - "Discuss a tailored implementation / 希望评估定制实现"
+  - type: checkboxes
+    id: public
+    attributes:
+      label: "Privacy / 隐私"
+      options:
+        - label: "I used only fictional examples and understand this is public. 我只使用虚构数据，并知晓本帖公开可见。"
+          required: true
